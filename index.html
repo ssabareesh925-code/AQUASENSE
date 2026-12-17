@@ -1,0 +1,934 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07151d">
+<title>AQUASENSE | Water Overflow Prediction</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg: #07151d;
+  --panel: #0c202a;
+  --panel2: #102934;
+  --line: rgba(132,205,211,.13);
+  --text: #e9f5f4;
+  --muted: #88a5aa;
+  --cyan: #43e0d0;
+  --blue: #42b9e8;
+  --orange: #ffb56b;
+  --red: #ff7272;
+  --green: #7ce6ad;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background:
+    radial-gradient(ellipse at 80% 0%, rgba(30,132,139,.15), transparent 35%),
+    radial-gradient(ellipse at 0% 50%, rgba(23,92,116,.12), transparent 35%),
+    var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+}
+
+button, input { font: inherit; }
+
+header {
+  height: 76px;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  background: rgba(7,21,29,.82);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(16px);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(67,224,208,.45);
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: var(--cyan);
+  font-size: 23px;
+  background: rgba(67,224,208,.08);
+}
+
+.brand-name {
+  font: 700 21px 'Space Grotesk', sans-serif;
+  letter-spacing: 2px;
+}
+
+.brand-name span { color: var(--cyan); }
+
+.brand-sub {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-top: 3px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: var(--muted);
+  font: 11px 'DM Mono', monospace;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  margin-right: 7px;
+  box-shadow: 0 0 12px var(--green);
+}
+
+main {
+  max-width: 1320px;
+  width: 90%;
+  margin: 0 auto;
+  padding: 45px 0 60px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 32px;
+}
+
+.eyebrow {
+  color: var(--cyan);
+  font: 11px 'DM Mono', monospace;
+  letter-spacing: 2px;
+  margin-bottom: 13px;
+}
+
+h1 {
+  font: 700 clamp(30px,4vw,49px) 'Space Grotesk', sans-serif;
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+}
+
+h1 span { color: var(--cyan); }
+
+.hero p {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 12px;
+  max-width: 600px;
+  line-height: 1.7;
+}
+
+.project-tag {
+  border: 1px solid var(--line);
+  padding: 12px 16px;
+  border-radius: 10px;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  white-space: nowrap;
+}
+
+.project-tag strong {
+  color: var(--cyan);
+  display: block;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.metric, .panel {
+  background: linear-gradient(145deg, rgba(16,41,52,.95), rgba(10,29,38,.96));
+  border: 1px solid var(--line);
+  border-radius: 17px;
+}
+
+.metric { padding: 20px 22px; }
+
+.metric-label {
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.metric-value {
+  font: 700 29px 'Space Grotesk', sans-serif;
+  margin-top: 11px;
+}
+
+.metric-value small {
+  color: var(--muted);
+  font: 12px 'DM Sans', sans-serif;
+}
+
+.metric-note {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 5px;
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 18px;
+}
+
+.panel { padding: 25px; }
+
+.panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 23px;
+}
+
+.panel-heading h2 {
+  font: 600 17px 'Space Grotesk', sans-serif;
+}
+
+.panel-heading small {
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+}
+
+.live-label {
+  color: var(--green);
+  font: 10px 'DM Mono', monospace;
+}
+
+.tank-layout {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 35px;
+  min-height: 320px;
+}
+
+.tank {
+  width: 145px;
+  height: 260px;
+  border: 3px solid rgba(151,205,211,.65);
+  border-top: 0;
+  border-radius: 0 0 19px 19px;
+  position: relative;
+  overflow: hidden;
+  background: rgba(4,15,21,.55);
+  box-shadow: inset 0 0 22px rgba(0,0,0,.3), 0 15px 40px rgba(0,0,0,.15);
+}
+
+.tank::before {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 8px;
+  top: 0;
+  left: 0;
+  border: 2px solid rgba(151,205,211,.65);
+  border-radius: 5px;
+  z-index: 3;
+}
+
+.water {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60%;
+  background: linear-gradient(180deg, rgba(67,224,208,.7), rgba(36,139,177,.85));
+  transition: height .4s ease;
+  overflow: hidden;
+}
+
+.water::before {
+  content: "";
+  position: absolute;
+  width: 180%;
+  height: 22px;
+  left: -40%;
+  top: -10px;
+  border-radius: 45%;
+  background: rgba(151,255,245,.45);
+  animation: wave 4s linear infinite;
+}
+
+@keyframes wave {
+  0% { transform: translateX(-10%) rotate(0deg); }
+  100% { transform: translateX(10%) rotate(360deg); }
+}
+
+.tank-markers {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 260px;
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  padding: 3px 0;
+}
+
+.tank-markers span {
+  position: relative;
+}
+
+.tank-markers span::before {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 1px;
+  background: var(--muted);
+  left: -14px;
+  top: 6px;
+}
+
+.tank-info {
+  max-width: 180px;
+}
+
+.tank-info h3 {
+  font: 600 13px 'Space Grotesk', sans-serif;
+  margin-bottom: 9px;
+}
+
+.tank-info p {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.level-number {
+  font: 700 27px 'Space Grotesk', sans-serif;
+  color: var(--cyan);
+  margin: 15px 0 3px;
+}
+
+.progress-track {
+  height: 6px;
+  background: rgba(255,255,255,.08);
+  border-radius: 20px;
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 60%;
+  background: linear-gradient(90deg,var(--blue),var(--cyan));
+  border-radius: 20px;
+  transition: width .4s ease;
+}
+
+.control-group { margin-bottom: 24px; }
+
+.control-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.control-top label {
+  color: #c5dcdd;
+  font-size: 12px;
+}
+
+.control-top output {
+  color: var(--cyan);
+  font: 12px 'DM Mono', monospace;
+}
+
+input[type="range"] {
+  width: 100%;
+  accent-color: var(--cyan);
+  cursor: pointer;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font: 9px 'DM Mono', monospace;
+  margin-top: 8px;
+}
+
+.result-box {
+  background: rgba(67,224,208,.07);
+  border: 1px solid rgba(67,224,208,.22);
+  border-radius: 13px;
+  padding: 17px;
+  margin-top: 7px;
+}
+
+.result-label {
+  color: var(--muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.result-time {
+  font: 700 35px 'Space Grotesk', sans-serif;
+  color: var(--cyan);
+  margin-top: 7px;
+}
+
+.result-description {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+  line-height: 1.6;
+}
+
+.formula {
+  font: 13px 'DM Mono', monospace;
+  color: var(--cyan);
+  background: rgba(0,0,0,.2);
+  border-radius: 9px;
+  padding: 13px;
+  margin-top: 14px;
+  text-align: center;
+}
+
+.bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.chart-wrap { width: 100%; height: 220px; }
+
+canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.math-content {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.math-equation {
+  color: var(--cyan);
+  font: 15px 'DM Mono', monospace;
+  background: rgba(0,0,0,.2);
+  padding: 13px;
+  border-radius: 9px;
+  margin: 13px 0;
+  text-align: center;
+}
+
+.math-content strong { color: var(--text); }
+
+.reset-btn {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 10px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.reset-btn:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.applications {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.application {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: rgba(12,32,42,.6);
+}
+
+.application .symbol {
+  color: var(--cyan);
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.application h3 {
+  font: 600 12px 'Space Grotesk', sans-serif;
+  margin-bottom: 6px;
+}
+
+.application p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.notice {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.7;
+  border-left: 2px solid var(--orange);
+  padding: 10px 13px;
+  margin-top: 20px;
+  background: rgba(255,181,107,.045);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 48px;
+  padding: 24px 6%;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 10px;
+  flex-wrap: wrap;
+}
+
+footer strong { color: var(--cyan); }
+
+@media(max-width:850px) {
+  .dashboard, .bottom-grid { grid-template-columns: 1fr; }
+  .hero { align-items: flex-start; flex-direction: column; }
+  .tank-layout { gap: 25px; }
+}
+
+@media(max-width:560px) {
+  header { padding: 0 5%; }
+  .header-right { font-size: 9px; }
+  main { width: 92%; padding-top: 30px; }
+  .metrics { grid-template-columns: 1fr; }
+  .metric { padding: 15px 18px; }
+  .panel { padding: 18px; }
+  .tank { width: 115px; height: 230px; }
+  .tank-markers { height: 230px; }
+  .tank-layout { gap: 22px; }
+  .applications { grid-template-columns: 1fr; }
+  .project-tag { white-space: normal; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <div class="brand-mark">⌁</div>
+    <div>
+      <div class="brand-name">AQUA<span>SENSE</span></div>
+      <div class="brand-sub">WATER INTELLIGENCE SYSTEM</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <span><i class="status-dot"></i>SIMULATION ACTIVE</span>
+    <span>U23MA102</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">ENGINEERING MATHEMATICS · APPLICATION</div>
+      <h1>Predict. Monitor.<br><span>Prevent Overflow.</span></h1>
+      <p>
+        An interactive water-level prediction system demonstrating how
+        Differential Calculus can estimate the remaining filling time
+        of a storage tank.
+      </p>
+    </div>
+    <div class="project-tag">
+      ACADEMIC PROJECT
+      <strong>U23MA102 · DIFFERENTIAL CALCULUS</strong>
+    </div>
+  </section>
+
+  <section class="metrics">
+    <div class="metric">
+      <div class="metric-label">Tank Capacity</div>
+      <div class="metric-value" id="capacityMetric">200 <small>cm</small></div>
+      <div class="metric-note">Maximum water height</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Current Water Level</div>
+      <div class="metric-value" id="levelMetric">120 <small>cm</small></div>
+      <div class="metric-note">Present tank measurement</div>
+    </div>
+    <div class="metric">
+      <div class="metric-label">Filling Rate</div>
+      <div class="metric-value" id="rateMetric">4 <small>cm/min</small></div>
+      <div class="metric-note">Assumed constant rate</div>
+    </div>
+  </section>
+
+  <section class="dashboard">
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h2>Tank Visualization</h2>
+        <span class="live-label">● LIVE MODEL</span>
+      </div>
+
+      <div class="tank-layout">
+        <div class="tank-markers">
+          <span id="topMarker">200 cm</span>
+          <span id="middleMarker">100 cm</span>
+          <span>0 cm</span>
+        </div>
+
+        <div class="tank" aria-label="Water tank visualization">
+          <div class="water" id="water"></div>
+        </div>
+
+        <div class="tank-info">
+          <h3>Water Level</h3>
+          <p>Current estimated height inside the storage tank.</p>
+          <div class="level-number" id="tankLevel">120 cm</div>
+          <p id="percentageText">60% of tank capacity</p>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h2>Simulation Controls</h2>
+        <button class="reset-btn" id="resetBtn">↺ RESET</button>
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <label for="capacity">Maximum Tank Height</label>
+          <output id="capacityValue">200 cm</output>
+        </div>
+        <input id="capacity" type="range" min="50" max="500" step="10" value="200">
+        <div class="range-ends"><span>50 cm</span><span>500 cm</span></div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <label for="level">Current Water Height</label>
+          <output id="levelValue">120 cm</output>
+        </div>
+        <input id="level" type="range" min="0" max="200" step="1" value="120">
+        <div class="range-ends"><span>0 cm</span><span id="levelMax">200 cm</span></div>
+      </div>
+
+      <div class="control-group">
+        <div class="control-top">
+          <label for="rate">Water Filling Rate</label>
+          <output id="rateValue">4 cm/min</output>
+        </div>
+        <input id="rate" type="range" min="0.5" max="20" step="0.5" value="4">
+        <div class="range-ends"><span>0.5 cm/min</span><span>20 cm/min</span></div>
+      </div>
+
+      <div class="result-box">
+        <div class="result-label">ESTIMATED TIME TO FULL CAPACITY</div>
+        <div class="result-time" id="timeResult">20 min</div>
+        <div class="result-description" id="resultDescription">
+          Approximately 20 minutes remaining at the current filling rate.
+        </div>
+        <div class="formula">T = (H − h₀) / r</div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="bottom-grid">
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h2>Water Height Prediction</h2>
+        <small>HEIGHT vs TIME</small>
+      </div>
+      <div class="chart-wrap">
+        <canvas id="graph"></canvas>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-heading">
+        <h2>Mathematical Foundation</h2>
+        <small>UNIT 2 · CALCULUS</small>
+      </div>
+      <div class="math-content">
+        <p>
+          Differential calculus studies how one quantity changes
+          with respect to another. Here, water height changes over time.
+        </p>
+        <div class="math-equation">dh / dt = r</div>
+        <p>
+          Assuming a constant filling rate, integrating the rate
+          gives the water-height function:
+        </p>
+        <div class="math-equation">h(t) = h₀ + rt</div>
+        <p>
+          At maximum capacity, h(t) = H. Rearranging gives:
+        </p>
+        <div class="math-equation">T = (H − h₀) / r</div>
+        <p>
+          <strong>Example:</strong> If H = 200 cm, h₀ = 120 cm
+          and r = 4 cm/min:
+        </p>
+        <div class="math-equation">T = (200 − 120) / 4 = 20 min</div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="panel" style="margin-top:18px">
+    <div class="panel-heading">
+      <h2>Real-World Applications</h2>
+      <small>ENGINEERING CONTEXT</small>
+    </div>
+
+    <div class="applications">
+      <div class="application">
+        <div class="symbol">◈</div>
+        <h3>Residential Water Tanks</h3>
+        <p>Estimate the remaining filling time in household storage tanks.</p>
+      </div>
+      <div class="application">
+        <div class="symbol">⌂</div>
+        <h3>Industrial Storage</h3>
+        <p>Understand water-level changes in industrial storage systems.</p>
+      </div>
+      <div class="application">
+        <div class="symbol">⌁</div>
+        <h3>Smart Water Management</h3>
+        <p>Use mathematical predictions as a foundation for future monitoring systems.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice">
+    <strong>Model limitation:</strong> This is an educational mathematical
+    simulation, not a real sensor or automatic pump controller. It assumes
+    a constant positive filling rate, uniform tank cross-section and no
+    water outflow or leakage. Real installations require suitable sensors,
+    control systems and independent safety mechanisms.
+  </div>
+
+</main>
+
+<footer>
+  <div><strong>AQUASENSE</strong> · Intelligent Water Overflow Prediction</div>
+  <div>U23MA102 · Nehru Institute of Technology</div>
+  <div>Designed & Developed by <strong>OCTANE DEMONS</strong></div>
+</footer>
+
+<script>
+const capacity = document.getElementById("capacity");
+const level = document.getElementById("level");
+const rate = document.getElementById("rate");
+
+const $ = id => document.getElementById(id);
+
+const defaults = {
+  capacity: 200,
+  level: 120,
+  rate: 4
+};
+
+function update() {
+  const H = Number(capacity.value);
+  const h0 = Number(level.value);
+  const r = Number(rate.value);
+
+  const remaining = Math.max(0, H - h0);
+  const time = remaining / r;
+  const percentage = (h0 / H) * 100;
+
+  $("capacityValue").textContent = H + " cm";
+  $("levelValue").textContent = h0 + " cm";
+  $("rateValue").textContent = r + " cm/min";
+
+  $("capacityMetric").innerHTML = `${H} <small>cm</small>`;
+  $("levelMetric").innerHTML = `${h0} <small>cm</small>`;
+  $("rateMetric").innerHTML = `${r} <small>cm/min</small>`;
+
+  $("tankLevel").textContent = h0 + " cm";
+  $("percentageText").textContent = percentage.toFixed(1) + "% of tank capacity";
+
+  $("water").style.height = percentage + "%";
+  $("progressFill").style.width = percentage + "%";
+
+  $("topMarker").textContent = H + " cm";
+  $("middleMarker").textContent = (H / 2).toFixed(0) + " cm";
+
+  $("level").max = H;
+  $("levelMax").textContent = H + " cm";
+
+  if (h0 > H) {
+    level.value = H;
+    update();
+    return;
+  }
+
+  if (remaining === 0) {
+    $("timeResult").textContent = "0 min";
+    $("resultDescription").textContent = "The tank has reached its maximum modeled capacity.";
+  } else {
+    $("timeResult").textContent = formatTime(time);
+    $("resultDescription").textContent =
+      `Approximately ${formatTime(time)} remaining at the current filling rate.`;
+  }
+
+  drawGraph(H, h0, r);
+}
+
+function formatTime(minutes) {
+  if (minutes < 1) return (minutes * 60).toFixed(0) + " sec";
+  if (minutes < 60) return minutes.toFixed(1) + " min";
+
+  const hours = Math.floor(minutes / 60);
+  const mins = Math.round(minutes % 60);
+  return `${hours} hr ${mins} min`;
+}
+
+function drawGraph(H, h0, r) {
+  const canvas = $("graph");
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+
+  canvas.width = rect.width * dpr;
+  canvas.height = rect.height * dpr;
+
+  const ctx = canvas.getContext("2d");
+  ctx.scale(dpr, dpr);
+
+  const w = rect.width;
+  const h = rect.height;
+  const pad = { left: 43, right: 14, top: 15, bottom: 34 };
+
+  const plotW = w - pad.left - pad.right;
+  const plotH = h - pad.top - pad.bottom;
+
+  const remaining = Math.max(0, H - h0);
+  const endTime = Math.max(1, remaining / r);
+  const maxTime = endTime * 1.15;
+
+  ctx.clearRect(0, 0, w, h);
+  ctx.font = "10px DM Mono";
+  ctx.lineWidth = 1;
+
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.top + plotH - (i / 4) * plotH;
+    const value = (H * i / 4).toFixed(0);
+
+    ctx.strokeStyle = "rgba(132,205,211,.12)";
+    ctx.beginPath();
+    ctx.moveTo(pad.left, y);
+    ctx.lineTo(w - pad.right, y);
+    ctx.stroke();
+
+    ctx.fillStyle = "#88a5aa";
+    ctx.textAlign = "right";
+    ctx.fillText(value, pad.left - 8, y + 3);
+  }
+
+  for (let i = 0; i <= 4; i++) {
+    const x = pad.left + (i / 4) * plotW;
+    ctx.fillStyle = "#88a5aa";
+    ctx.textAlign = "center";
+    ctx.fillText((maxTime * i / 4).toFixed(1), x, h - 12);
+  }
+
+  ctx.fillStyle = "#88a5aa";
+  ctx.textAlign = "center";
+  ctx.fillText("Time (minutes)", pad.left + plotW / 2, h - 1);
+
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(pad.left, pad.top, plotW, plotH);
+  ctx.clip();
+
+  const points = [];
+  const steps = 80;
+
+  for (let i = 0; i <= steps; i++) {
+    const t = maxTime * i / steps;
+    const waterHeight = Math.min(H, h0 + r * t);
+    const x = pad.left + (t / maxTime) * plotW;
+    const y = pad.top + plotH - (waterHeight / H) * plotH;
+    points.push({x,y});
+  }
+
+  ctx.beginPath();
+  points.forEach((p,i) => {
+    if (i === 0) ctx.moveTo(p.x,p.y);
+    else ctx.lineTo(p.x,p.y);
+  });
+
+  ctx.strokeStyle = "#43e0d0";
+  ctx.lineWidth = 2.5;
+  ctx.stroke();
+
+  const currentY = pad.top + plotH - (h0 / H) * plotH;
+  const currentX = pad.left;
+
+  ctx.beginPath();
+  ctx.arc(currentX,currentY,4,0,Math.PI*2);
+  ctx.fillStyle = "#43e0d0";
+  ctx.fill();
+
+  ctx.restore();
+
+  ctx.fillStyle = "#43e0d0";
+  ctx.textAlign = "left";
+  ctx.fillText("Predicted level", pad.left + 7, pad.top + 12);
+}
+
+[capacity, level, rate].forEach(input => {
+  input.addEventListener("input", update);
+});
+
+$("resetBtn").addEventListener("click", () => {
+  capacity.value = defaults.capacity;
+  level.value = defaults.level;
+  rate.value = defaults.rate;
+  update();
+});
+
+window.addEventListener("resize", update);
+
+update();
+</script>
+
+</body>
+</html>
