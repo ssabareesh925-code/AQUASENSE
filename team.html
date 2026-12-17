@@ -4,330 +4,512 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#07151d">
-<title>Project Team | AQUASENSE</title>
+<meta name="theme-color" content="#061719">
+<title>Our Team | AQUASENSE</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
-
 :root {
-  --bg: #07151d;
-  --panel: #0c202a;
-  --line: rgba(132,205,211,.15);
-  --text: #e9f5f4;
-  --muted: #88a5aa;
-  --cyan: #43e0d0;
+  --bg: #061719;
+  --panel: #0c2426;
+  --cyan: #53e5dc;
+  --white: #efffff;
+  --muted: #a0b9b8;
+  --gold: #e6c98b;
 }
 
-* { box-sizing: border-box; margin: 0; padding: 0; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
 
 body {
-  min-height: 100vh;
-  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
   background:
-    radial-gradient(ellipse at 50% 0%, rgba(30,132,139,.17), transparent 40%),
+    radial-gradient(ellipse at 15% 10%, #123d3c 0%, transparent 40%),
+    radial-gradient(ellipse at 90% 70%, #102d30 0%, transparent 40%),
     var(--bg);
-  font-family: 'DM Sans', sans-serif;
+  color: var(--white);
+  line-height: 1.7;
 }
 
-header {
-  height: 75px;
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 0 7%;
-  border-bottom: 1px solid var(--line);
+  padding: 17px 8%;
+  background: rgba(6, 23, 25, .88);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid #ffffff13;
 }
 
-.brand {
-  font: 700 21px 'Space Grotesk', sans-serif;
-  letter-spacing: 2px;
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: var(--cyan);
 }
-
-.brand span { color: var(--cyan); }
-
-nav { display: flex; gap: 25px; }
 
 nav a {
-  text-decoration: none;
   color: var(--muted);
-  font-size: 12px;
-  transition: .2s;
+  text-decoration: none;
+  margin-left: 25px;
+  font-size: 13px;
+  transition: .3s;
 }
 
-nav a:hover, nav a.active { color: var(--cyan); }
+nav a:hover { color: var(--cyan); }
 
-main {
-  width: 90%;
-  max-width: 1120px;
-  margin: auto;
-  padding: 65px 0;
+.hero {
+  min-height: 390px;
+  padding: 100px 20px 75px;
+  text-align: center;
+  display: grid;
+  place-items: center;
 }
 
 .eyebrow {
   color: var(--cyan);
-  font: 11px 'DM Mono', monospace;
-  letter-spacing: 2px;
-  text-align: center;
+  letter-spacing: 5px;
+  font-size: 11px;
+  font-weight: 700;
 }
 
 h1 {
-  font: 700 clamp(35px,5vw,55px) 'Space Grotesk', sans-serif;
-  text-align: center;
-  margin-top: 14px;
-  letter-spacing: -1.5px;
+  font-size: clamp(42px, 8vw, 76px);
+  line-height: 1.15;
+  margin: 18px 0;
+  letter-spacing: -2px;
 }
 
 h1 span { color: var(--cyan); }
 
-.intro {
+.hero p {
   max-width: 650px;
-  margin: 16px auto 45px;
-  text-align: center;
   color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
+  margin: auto;
+  font-size: 16px;
 }
 
-.section-title {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin: 40px 0 20px;
-  font: 600 17px 'Space Grotesk', sans-serif;
+section {
+  padding: 65px 8%;
 }
 
-.section-title::after {
-  content: "";
-  height: 1px;
-  flex: 1;
-  background: var(--line);
+.section-heading {
+  text-align: center;
+  margin-bottom: 42px;
+}
+
+.section-heading h2 {
+  font-size: clamp(27px, 4vw, 39px);
+  margin-bottom: 8px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 14px;
 }
 
 .team-grid {
   display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 17px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
 }
 
-.member {
-  background: linear-gradient(145deg, #102934, #0a1d26);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  padding: 24px;
-  transition: transform .25s, border-color .25s;
+.card {
+  background: linear-gradient(145deg, #102d2e, #0a2022);
+  border: 1px solid #6be5dc25;
+  border-radius: 18px;
+  padding: 27px;
+  transition: .3s;
+  position: relative;
+  overflow: hidden;
 }
 
-.member:hover {
+.card:hover {
+  transform: translateY(-6px);
+  border-color: var(--cyan);
+  box-shadow: 0 15px 45px #0005;
+}
+
+.member-number {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.card h3 {
+  margin: 15px 0 5px;
+  font-size: 21px;
+}
+
+.role {
+  color: var(--cyan);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.member-note {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 15px;
+}
+
+.faculty-section {
+  background: #ffffff05;
+  border-top: 1px solid #ffffff10;
+  border-bottom: 1px solid #ffffff10;
+}
+
+.faculty-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.faculty-card {
+  padding: 30px 25px;
+  text-align: center;
+  border-radius: 18px;
+  background: linear-gradient(150deg, #153333, #0a2022);
+  border: 1px solid #e6c98b40;
+  transition: .3s;
+}
+
+.faculty-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(67,224,208,.5);
+  border-color: var(--gold);
 }
 
-.member-top {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 20px;
-}
-
-.avatar {
-  height: 45px;
-  width: 45px;
-  border-radius: 13px;
+.faculty-symbol {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
   display: grid;
   place-items: center;
-  background: rgba(67,224,208,.1);
-  border: 1px solid rgba(67,224,208,.24);
-  color: var(--cyan);
-  font: 600 15px 'Space Grotesk', sans-serif;
+  color: var(--gold);
+  border: 1px solid #e6c98b80;
+  background: #e6c98b12;
+  font-size: 25px;
 }
 
-.member h3 {
-  font: 600 16px 'Space Grotesk', sans-serif;
+.faculty-card h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
 }
 
-.member .role {
-  color: var(--cyan);
-  font-size: 10px;
-  margin-top: 5px;
-  letter-spacing: .4px;
+.designation {
+  color: var(--gold);
+  font-size: 12px;
+  letter-spacing: 1px;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
-.member p {
+.faculty-card p {
   color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
+  font-size: 13px;
+  margin-top: 15px;
 }
 
-.lead {
-  border-color: rgba(67,224,208,.4);
-  background: linear-gradient(145deg, rgba(22,70,76,.7), #0a1d26);
+.message-wrap {
+  max-width: 900px;
+  margin: auto;
+  padding: 48px;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #153b39, #0b2325);
+  border: 1px solid #53e5dc40;
+  text-align: center;
+  position: relative;
+}
+
+.quote-mark {
+  font-family: Georgia, serif;
+  font-size: 65px;
+  line-height: 1;
+  color: var(--cyan);
+}
+
+.message-wrap h2 {
+  font-size: 30px;
+  margin: 15px 0 20px;
+}
+
+.message-wrap p {
+  color: #c0d5d3;
+  font-size: 15px;
+  margin: 13px 0;
+}
+
+.signature {
+  margin-top: 28px;
+  color: var(--cyan);
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 12px;
 }
 
 .institution {
-  background: linear-gradient(145deg, #102934, #0a1d26);
-  border: 1px solid var(--line);
-  border-radius: 17px;
-  padding: 30px;
   text-align: center;
-  margin-top: 35px;
+  padding: 45px 20px;
+  border-top: 1px solid #ffffff12;
 }
 
 .institution h2 {
-  font: 600 21px 'Space Grotesk', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
 }
 
 .institution p {
   color: var(--muted);
-  font-size: 12px;
-  margin-top: 9px;
-  line-height: 1.8;
-}
-
-.institution .course {
-  color: var(--cyan);
-  font: 11px 'DM Mono', monospace;
-  margin-top: 15px;
+  font-size: 13px;
+  margin-top: 8px;
 }
 
 footer {
-  border-top: 1px solid var(--line);
-  padding: 24px 7%;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  color: var(--muted);
-  font-size: 10px;
+  text-align: center;
+  padding: 25px;
+  color: #829b99;
+  font-size: 12px;
+  border-top: 1px solid #ffffff12;
 }
 
-footer strong { color: var(--cyan); }
+footer span { color: var(--cyan); }
 
-@media(max-width:750px) {
-  .team-grid { grid-template-columns: repeat(2,1fr); }
+@media(max-width: 850px) {
+  .team-grid, .faculty-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
-@media(max-width:520px) {
-  header { padding: 0 5%; }
-  nav { gap: 12px; }
-  nav a { font-size: 10px; }
-  .team-grid { grid-template-columns: 1fr; }
-  main { padding-top: 45px; }
-  .institution { padding: 22px 15px; }
+@media(max-width: 580px) {
+  nav { padding: 14px 5%; }
+  nav a { margin-left: 10px; font-size: 11px; }
+  .logo { font-size: 18px; }
+  section { padding: 48px 5%; }
+  .team-grid, .faculty-grid {
+    grid-template-columns: 1fr;
+  }
+  .message-wrap { padding: 30px 20px; }
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="brand">AQUA<span>SENSE</span></div>
-  <nav>
+<nav>
+  <div class="logo">AQUASENSE</div>
+  <div>
     <a href="index.html">Dashboard</a>
-    <a href="team.html" class="active">Team</a>
-  </nav>
+    <a href="mathematics.html">Mathematics</a>
+    <a href="team.html">Our Team</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div>
+    <div class="eyebrow">THE PEOPLE BEHIND THE PROJECT</div>
+    <h1>Driven by <span>Knowledge.</span><br>United by Purpose.</h1>
+    <p>
+      Every meaningful innovation begins with curiosity,
+      grows through teamwork, and becomes possible through guidance.
+      Meet the people behind AQUASENSE.
+    </p>
+  </div>
 </header>
 
-<main>
+<section>
+  <div class="section-heading">
+    <div class="eyebrow">THE PROJECT TEAM</div>
+    <h2>OCTANE DEMONS</h2>
+    <p>Six minds. One vision. A mathematical approach to a real-world challenge.</p>
+  </div>
 
-  <div class="eyebrow">THE PEOPLE BEHIND THE PROJECT</div>
+  <div class="team-grid">
 
-  <h1>Meet the <span>Team.</span></h1>
-
-  <p class="intro">
-    AQUASENSE is an academic engineering mathematics project
-    developed by OCTANE DEMONS, exploring the practical application
-    of Differential Calculus in water-level prediction.
-  </p>
-
-  <div class="section-title">OCTANE DEMONS</div>
-
-  <section class="team-grid">
-
-    <article class="member lead">
-      <div class="member-top">
-        <div class="avatar">SP</div>
-        <div>
-          <h3>Sabarish P</h3>
-          <div class="role">PROJECT DEVELOPER</div>
-        </div>
-      </div>
-      <p>Development of the interactive simulation, mathematical interface and project integration.</p>
+    <article class="card">
+      <div class="member-number">MEMBER 01</div>
+      <h3>Sabarish P</h3>
+      <div class="role">Project Developer</div>
+      <p class="member-note">
+        Responsible for developing the AQUASENSE platform,
+        implementing the mathematical simulation and integrating
+        the project's interactive features.
+      </p>
     </article>
 
-    <article class="member">
-      <div class="member-top">
-        <div class="avatar">VA</div>
-        <div>
-          <h3>Vinish A</h3>
-          <div class="role">PROJECT COORDINATION</div>
-        </div>
-      </div>
-      <p>Project coordination and team collaboration.</p>
+    <article class="card">
+      <div class="member-number">MEMBER 02</div>
+      <h3>Vinish A</h3>
+      <div class="role">Project Coordination</div>
+      <p class="member-note">
+        Contributes to team coordination, project planning
+        and the overall organization of the project.
+      </p>
     </article>
 
-    <article class="member">
-      <div class="member-top">
-        <div class="avatar">TS</div>
-        <div>
-          <h3>Thirukumaran S</h3>
-          <div class="role">RESEARCH</div>
-        </div>
-      </div>
-      <p>Research support and technical information development.</p>
+    <article class="card">
+      <div class="member-number">MEMBER 03</div>
+      <h3>Thirukumaran S</h3>
+      <div class="role">Research Analyst</div>
+      <p class="member-note">
+        Supports research, conceptual understanding
+        and the exploration of the project's application.
+      </p>
     </article>
 
-    <article class="member">
-      <div class="member-top">
-        <div class="avatar">NA</div>
-        <div>
-          <h3>Nithyasri A</h3>
-          <div class="role">CONTENT DEVELOPMENT</div>
-        </div>
-      </div>
-      <p>Research content and project information support.</p>
+    <article class="card">
+      <div class="member-number">MEMBER 04</div>
+      <h3>Nithyasri A</h3>
+      <div class="role">Content Development</div>
+      <p class="member-note">
+        Contributes to technical content, explanations
+        and the presentation of project information.
+      </p>
     </article>
 
-    <article class="member">
-      <div class="member-top">
-        <div class="avatar">RK</div>
-        <div>
-          <h3>Radhipriya K</h3>
-          <div class="role">MATHEMATICAL ANALYSIS</div>
-        </div>
-      </div>
-      <p>Mathematical formulation and calculation analysis.</p>
+    <article class="card">
+      <div class="member-number">MEMBER 05</div>
+      <h3>Radhipriya K</h3>
+      <div class="role">Mathematical Analysis</div>
+      <p class="member-note">
+        Focuses on mathematical concepts, model interpretation
+        and the application of differential calculus.
+      </p>
     </article>
 
-    <article class="member">
-      <div class="member-top">
-        <div class="avatar">RM</div>
-        <div>
-          <h3>Ramya M</h3>
-          <div class="role">DOCUMENTATION</div>
-        </div>
-      </div>
-      <p>Project documentation and presentation support.</p>
+    <article class="card">
+      <div class="member-number">MEMBER 06</div>
+      <h3>Ramya M</h3>
+      <div class="role">Documentation Specialist</div>
+      <p class="member-note">
+        Contributes to project documentation,
+        report preparation and presentation materials.
+      </p>
     </article>
 
-  </section>
+  </div>
+</section>
 
-  <section class="institution">
-    <div class="eyebrow">ACADEMIC INSTITUTION</div>
-    <h2>Nehru Institute of Technology</h2>
+<section class="faculty-section">
+  <div class="section-heading">
+    <div class="eyebrow">OUR RESPECTED INSTITUTION</div>
+    <h2>Guidance That Inspires</h2>
+    <p>Our sincere respect and gratitude to our academic leadership.</p>
+  </div>
+
+  <div class="faculty-grid">
+
+    <article class="faculty-card">
+      <div class="faculty-symbol">✦</div>
+      <div class="designation">Institutional Leadership</div>
+      <h3>Dr. M. Sivaraja</h3>
+      <p>
+        Respected Principal
+      </p>
+      <p>
+        Our heartfelt gratitude for fostering an academic
+        environment that encourages students to learn,
+        explore new possibilities and turn ideas into meaningful work.
+      </p>
+    </article>
+
+    <article class="faculty-card">
+      <div class="faculty-symbol">◇</div>
+      <div class="designation">Department Leadership</div>
+      <h3>Dr. K. Parimala Gandhi</h3>
+      <p>
+        Head of the Department
+      </p>
+      <p>
+        We sincerely appreciate your leadership and encouragement,
+        which motivate students to develop their abilities,
+        take initiative and pursue academic excellence.
+      </p>
+    </article>
+
+    <article class="faculty-card">
+      <div class="faculty-symbol">∑</div>
+      <div class="designation">Academic Guidance</div>
+      <h3>Dr. S. Amali Theresa</h3>
+      <p>
+        Mathematics Faculty
+      </p>
+      <p>
+        Our special thanks for helping us see mathematics
+        beyond formulas and equations, and understand how
+        mathematical thinking can be applied to engineering problems.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="message-wrap">
+    <div class="quote-mark">“</div>
+    <h2>A Note of Gratitude</h2>
+
     <p>
-      B.Tech – Information Technology<br>
-      Academic Project · Engineering Mathematics
+      AQUASENSE is more than a project built with code
+      and mathematical equations. It is an opportunity
+      to apply classroom knowledge to a practical engineering concept.
     </p>
-    <div class="course">U23MA102 · CALCULUS FOR ENGINEERS</div>
-    <p>Project: AQUASENSE – Intelligent Water Overflow Prediction System</p>
-  </section>
 
-</main>
+    <p>
+      We are grateful to our respected Principal,
+      Dr. M. Sivaraja, for the academic environment that
+      encourages learning and innovation.
+    </p>
+
+    <p>
+      We extend our sincere thanks to our respected HOD,
+      Dr. K. Parimala Gandhi, for her leadership and encouragement.
+    </p>
+
+    <p>
+      Our special gratitude goes to Dr. S. Amali Theresa.
+      Your teaching has helped us recognise that mathematics
+      is not limited to textbooks; it is a powerful way
+      of understanding and addressing real-world challenges.
+    </p>
+
+    <p>
+      Every lesson learned, every idea explored and every
+      step taken in this project reflects the value of
+      education and the guidance we have received.
+    </p>
+
+    <p>
+      <strong>Thank you for being part of our learning journey.</strong>
+    </p>
+
+    <div class="signature">
+      WITH RESPECT & GRATITUDE — OCTANE DEMONS
+    </div>
+  </div>
+</section>
+
+<div class="institution">
+  <h2>NEHRU INSTITUTE OF TECHNOLOGY</h2>
+  <p>B.Tech — Information Technology</p>
+  <p>U23MA102 · Calculus for Engineers · Academic Year 2026</p>
+  <p>AQUASENSE — Intelligent Water Overflow Prediction System</p>
+</div>
 
 <footer>
-  <div><strong>AQUASENSE</strong> · Water Intelligence</div>
-  <div>OCTANE DEMONS · Nehru Institute of Technology</div>
+  <p>Designed & Developed by <span>OCTANE DEMONS</span></p>
+  <p>© 2026 AQUASENSE · Academic Project</p>
 </footer>
 
 </body>
